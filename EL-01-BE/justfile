@@ -1,0 +1,37 @@
+# Default recipe
+_default: _help
+        @echo "usage: just [recipe]"
+
+# Help recipe
+_help:
+        @just --list
+
+# Dev mode
+dev: 
+        bun run --watch --no-clear-screen src/index.ts
+
+# Lint & format
+lint:
+        bunx biome lint --write --unsafe src/
+        bunx biome format --write src/
+
+# Build project
+build:
+        bun build src/index.ts  --minify --target bun --outdir dist --sourcemap
+
+# Remove build artifacts
+clean:
+        rm -rf dist
+
+# Start containers
+start-container:
+        podman machine start
+        podman start mongo
+        podman start valkey
+
+# Stop containers
+stop-container:
+        podman stop mongo
+        podman stop valkey
+        podman machine stop
+

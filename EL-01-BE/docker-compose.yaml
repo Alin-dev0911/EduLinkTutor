@@ -1,0 +1,46 @@
+services:
+        backend:
+                image: backend-image
+                build:
+                        context: .
+                        dockerfile: Dockerfile
+                ports:
+                        - "3000:3000"
+                networks:
+                        - app-network
+                environment:
+                        - HOSTNAME=0.0.0.0
+                        - MONGO_APP_NAME=express-boilerplate
+                        - MONGO_URI=mongodb://user:aacebd23545e05873d0b41b3d1d76bf556f362bd166e78a97a69d4dff00e0fea@database:27017/dbname?authSource=admin
+                        - NODE_ENV=production
+                        - PORT=3000
+                        - REDIS_HOST=cache
+                        - REDIS_PASS=0003aedf395a58f4ace1c54eb8bca7bb4da774093de35ed6be93324d26e16ea3
+                        - REDIS_PORT=6379
+
+        database:
+                image: mongo:8.0.12-noble
+                ports:
+                        - "27017:27017"
+                volumes:
+                        - ./mongo-data:/data/db
+                networks:
+                        - app-network
+                environment:
+                        - MONGO_INITDB_ROOT_USERNAME=user
+                        - MONGO_INITDB_ROOT_PASSWORD=aacebd23545e05873d0b41b3d1d76bf556f362bd166e78a97a69d4dff00e0fea
+                        - MONGO_INITDB_DATABASE=dbname
+
+        cache:
+                image: redis:8.0.3-bookworm
+                ports:
+                        - "6379:6379"
+                volumes:
+                        - ./redis-data:/data
+                networks:
+                        - app-network
+                environment:
+                        - REDIS_PASSWORD=0003aedf395a58f4ace1c54eb8bca7bb4da774093de35ed6be93324d26e16ea3
+
+networks:
+        app-network:
